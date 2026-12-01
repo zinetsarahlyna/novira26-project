@@ -42,11 +42,7 @@
     .report-placeholder h3 { font-size:18px; margin:0 0 9px; color:var(--navy); }
     .report-placeholder p { font-size:14px; margin:0 0 12px; }
     .report-placeholder p:last-child { margin-bottom:0; }
-    .graph-placeholder { min-height:205px; border:2px dashed #bed0da; background:#f4f9fb; border-radius:10px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:28px 18px; color:var(--muted); }
-    .graph-placeholder strong { font-size:17px; color:var(--navy); }
-    .graph-placeholder span { font-size:13px; max-width:460px; margin-top:8px; }
-    .final-graph { margin:20px 0 0; }
-    .final-graph img { display:block; width:100%; max-width:880px; height:auto; margin:auto; border-radius:8px; }
+    .final-graph { margin:20px 0 0; background:white; border:1px solid var(--line); border-radius:12px; padding:20px; }
     .final-graph figcaption { text-align:center; font-size:12px; color:var(--muted); margin-top:10px; }
 
     footer { max-width:1050px; margin:0 auto; padding:25px 24px 40px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
@@ -119,19 +115,55 @@
       </div>
 
       <figure class="final-graph">
-        <!-- STUDENTS: Replace the graph-placeholder div with a figure representing your key finding.
-             You may ask an AI assistant to help you generate HTML for displaying your graph.
-             Insert your graph directly in this HTML file (for example, with an inline SVG chart),
-             so that all project content remains in the four provided files.
-             Do not use AI to write or interpret your scientific conclusion. -->
-        <div class="graph-placeholder">
-          <strong>INSERT YOUR SCIENTIFIC GRAPH HERE</strong>
-          <span>Insert a graph showing the key result discussed in your final conclusion. Replace this placeholder with the graph before publication.</span>
+        <div style="max-width: 720px; margin: 0 auto;">
+          <canvas id="noviraChart"></canvas>
         </div>
-        <figcaption>Key study finding · Students will add their graph here</figcaption>
+        <figcaption>Hospitalization rate (%) by baseline risk and treatment (NOVIRA-26)</figcaption>
       </figure>
     </section>
   </main>
   <footer>NOVIRA-26 Hospital Research Network · Fictional teaching simulation · No real patient data · Not a clinical recommendation.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('noviraChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Low risk', 'Moderate risk', 'High risk'],
+        datasets: [
+          {
+            label: 'AVX-7',
+            data: [2.6, 16.5, 51.3],
+            backgroundColor: '#237892'
+          },
+          {
+            label: 'Standard care',
+            data: [9.1, 29.1, 68.6],
+            backgroundColor: '#bd6b3b'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Hospitalization Rate (%) by Baseline Risk and Treatment'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 75,
+            title: {
+              display: true,
+              text: 'Hospitalization rate (%)'
+            }
+          }
+        }
+      }
+    });
+  </script>
 </body>
 </html>
